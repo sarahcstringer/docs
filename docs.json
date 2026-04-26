@@ -54,6 +54,10 @@
             "pages": ["index", "quickstart"]
           },
           {
+            "group": "Cookbook",
+            "pages": ["cookbook/release-notes", "cookbook/quiet-slack"]
+          },
+          {
             "group": "Reference",
             "pages": ["experimental-emphasis", "errors", "rate-limiting"]
           }
