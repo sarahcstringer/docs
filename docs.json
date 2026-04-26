@@ -70,6 +70,13 @@
               "api-reference/whisper",
               "api-reference/emphasize"
             ]
+          },
+          {
+            "group": "Meta",
+            "pages": [
+              "api-reference/health",
+              "api-reference/rate-limits"
+            ]
           }
         ]
       }
