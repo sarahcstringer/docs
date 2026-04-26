@@ -1,0 +1,519 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ACAAS",
+    "description": "**ALL CAPS AS A SERVICE** - the premier API for making text LOUDER.\n\nSend meek, lowercase text and receive it back with full volume. Includes SHOUT, SCREAM, and WHISPER endpoints, plus an experimental /v1/emphasize model that decides which words to emphasize for you.\n\nAuthentication is via the `X-API-Key` header. For the demo, any non-empty key works except `acaas_banned_demo_key`, which has a revoked bullhorn.",
+    "contact": {
+      "name": "ACAAS support",
+      "email": "shout@acaas.example.com"
+    },
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.acaas.example.com",
+      "description": "Production (fictional)"
+    },
+    {
+      "url": "http://localhost:8000",
+      "description": "Local development"
+    }
+  ],
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Health check",
+        "description": "Return service health. No authentication required.",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rate-limits": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Check your rate limit status",
+        "description": "Return the caller's current rate limit status without consuming a request.",
+        "operationId": "rate_limits",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitStatus"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/v1/shout": {
+      "post": {
+        "tags": [
+          "capitalize"
+        ],
+        "summary": "Shout - uppercase a string",
+        "description": "Convert the input text to uppercase.",
+        "operationId": "shout",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShoutResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/v1/scream": {
+      "post": {
+        "tags": [
+          "capitalize"
+        ],
+        "summary": "Scream - uppercase with emphasis",
+        "description": "Convert the input text to uppercase and append exclamation marks.",
+        "operationId": "scream",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScreamRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShoutResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/v1/whisper": {
+      "post": {
+        "tags": [
+          "capitalize"
+        ],
+        "summary": "Whisper - lowercase a string",
+        "description": "Convert the input text to lowercase. The quiet cousin of /v1/shout.",
+        "operationId": "whisper",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShoutResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/v1/emphasize": {
+      "post": {
+        "tags": [
+          "experimental"
+        ],
+        "summary": "Emphasize - let the model pick which words to bold (experimental)",
+        "description": "Ask the experimental emphasis model to pick which words deserve emphasis.\n\nChosen words are wrapped in markdown bold (`**word**`). Behavior is\nnon-deterministic and may change between versions.",
+        "operationId": "emphasize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmphasizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmphasizeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EmphasizeRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Text",
+            "description": "The meek, lowercase text you want made louder.",
+            "examples": [
+              "hello world"
+            ]
+          },
+          "emphasis_ratio": {
+            "type": "number",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Emphasis Ratio",
+            "description": "Fraction of words to emphasize, from just above 0 up to 1.0.",
+            "default": 0.3
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "EmphasizeRequest",
+        "description": "Input to /v1/emphasize - the experimental AI emphasis endpoint."
+      },
+      "EmphasizeResponse": {
+        "properties": {
+          "original": {
+            "type": "string",
+            "title": "Original",
+            "description": "The text you sent in."
+          },
+          "result": {
+            "type": "string",
+            "title": "Result",
+            "description": "Text with emphasized words wrapped in markdown bold."
+          },
+          "emphasized_words": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Emphasized Words",
+            "description": "The words the model chose to emphasize."
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "Name and version of the emphasis model."
+          },
+          "experimental": {
+            "type": "boolean",
+            "title": "Experimental",
+            "description": "Always true - this endpoint's behavior may change.",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "original",
+          "result",
+          "emphasized_words",
+          "model"
+        ],
+        "title": "EmphasizeResponse",
+        "description": "Response envelope for /v1/emphasize."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version"
+        ],
+        "title": "HealthResponse",
+        "description": "Health check response."
+      },
+      "RateLimitStatus": {
+        "properties": {
+          "requests_remaining": {
+            "type": "integer",
+            "title": "Requests Remaining",
+            "description": "Requests left in the current window."
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "description": "Total requests allowed per window."
+          },
+          "resets_in_seconds": {
+            "type": "integer",
+            "title": "Resets In Seconds",
+            "description": "Seconds until the window resets."
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "One of: ok, approaching_limit, at_limit."
+          }
+        },
+        "type": "object",
+        "required": [
+          "requests_remaining",
+          "limit",
+          "resets_in_seconds",
+          "status"
+        ],
+        "title": "RateLimitStatus",
+        "description": "Current rate limit status for the caller."
+      },
+      "ScreamRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Text",
+            "description": "The meek, lowercase text you want made louder.",
+            "examples": [
+              "hello world"
+            ]
+          },
+          "intensity": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Intensity",
+            "description": "Number of trailing exclamation marks (1-10).",
+            "default": 3
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "ScreamRequest",
+        "description": "Input to /v1/scream - adds configurable emphasis."
+      },
+      "ShoutRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Text",
+            "description": "The meek, lowercase text you want made louder.",
+            "examples": [
+              "hello world"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "ShoutRequest",
+        "description": "Input to any capitalization endpoint."
+      },
+      "ShoutResponse": {
+        "properties": {
+          "original": {
+            "type": "string",
+            "title": "Original",
+            "description": "The text you sent in."
+          },
+          "result": {
+            "type": "string",
+            "title": "Result",
+            "description": "The text, but LOUDER."
+          },
+          "characters_amplified": {
+            "type": "integer",
+            "title": "Characters Amplified",
+            "description": "Number of characters that were made louder."
+          }
+        },
+        "type": "object",
+        "required": [
+          "original",
+          "result",
+          "characters_amplified"
+        ],
+        "title": "ShoutResponse",
+        "description": "Standard response envelope for capitalization endpoints."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  }
+}
