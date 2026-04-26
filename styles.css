@@ -1,0 +1,116 @@
+/* ACAAS custom styles for Mintlify (amber theme)
+ * Place at repo root — Mintlify picks it up automatically.
+ * Or wire it explicitly via docs.json: "styling": { "css": "/styles.css" }
+ */
+
+/* --- Hero on the landing page (index.mdx) --- */
+.acaas-hero {
+  position: relative;
+  margin: 0 0 2.5rem;
+  padding: 2.75rem 2.75rem 2.25rem;
+  border-radius: 16px;
+  border: 1px solid #F3E9C9;
+  background: linear-gradient(180deg, #FFF8E8 0%, #FAFAF7 100%);
+  overflow: hidden;
+}
+
+:root.dark .acaas-hero,
+html.dark .acaas-hero {
+  border-color: #24211C;
+  background: linear-gradient(180deg, #141215 0%, #0B0B0D 100%);
+}
+
+/* Giant faint "AA" glyph in the corner */
+.acaas-hero::before {
+  content: "AA";
+  position: absolute;
+  right: -30px;
+  top: -20px;
+  font-size: 260px;
+  font-weight: 900;
+  letter-spacing: -8px;
+  line-height: 0.9;
+  color: rgba(245, 158, 11, 0.08);
+  pointer-events: none;
+  user-select: none;
+  font-family: "Inter Tight", sans-serif;
+}
+
+:root.dark .acaas-hero::before,
+html.dark .acaas-hero::before {
+  color: rgba(255, 184, 0, 0.06);
+}
+
+.acaas-hero-badge {
+  position: relative;
+  display: inline-block;
+  padding: 4px 10px;
+  margin-bottom: 1.25rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.12);
+  color: #B45309;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+:root.dark .acaas-hero-badge,
+html.dark .acaas-hero-badge {
+  background: rgba(255, 184, 0, 0.14);
+  color: #FFB800;
+}
+
+.acaas-hero-title {
+  position: relative;
+  margin: 0 0 1.25rem !important;
+  font-size: 72px !important;
+  font-weight: 800 !important;
+  letter-spacing: -3px !important;
+  line-height: 0.95 !important;
+}
+
+.acaas-hero-title em {
+  color: #6B6B73;
+  font-style: italic;
+  font-weight: 400;
+}
+
+:root.dark .acaas-hero-title em,
+html.dark .acaas-hero-title em {
+  color: #9A9AA3;
+}
+
+.acaas-hero-accent {
+  color: #F59E0B;
+}
+
+:root.dark .acaas-hero-accent,
+html.dark .acaas-hero-accent {
+  color: #FFB800;
+}
+
+.acaas-hero-lede {
+  position: relative;
+  max-width: 560px;
+  margin: 0 !important;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #6B6B73;
+}
+
+:root.dark .acaas-hero-lede,
+html.dark .acaas-hero-lede {
+  color: #9A9AA3;
+}
+
+@media (max-width: 720px) {
+  .acaas-hero { padding: 2rem 1.5rem 1.75rem; }
+  .acaas-hero-title { font-size: 48px !important; letter-spacing: -2px !important; }
+  .acaas-hero::before { font-size: 180px; }
+}
+
+/* Tighter tracking on H1s so multi-word titles feel confident */
+main h1 { letter-spacing: -0.8px; }
+
+/* Tabular numbers in code */
+code, pre { font-feature-settings: "tnum", "ss01"; }
