@@ -1,0 +1,15 @@
+the dashboard now loads twice as fast on slow connections
+fixed a bug where exports occasionally truncated the last column
+added support for single sign-on via google workspace
+the admin panel now remembers your last filter selection across sessions
+improved error messages when a webhook delivery fails
+billing receipts now include line-item descriptions for usage charges
+fixed a rare race condition that could duplicate scheduled reports
+added dark mode for the settings page, finally
+upgraded the markdown renderer to support task lists and footnotes
+the api now returns request ids in the x-request-id header on every response
+deprecated the legacy v0 endpoints, which will be removed in june 2026
+fixed a memory leak in the long-running background worker
+added rate limit headers to all authenticated responses
+the search index now refreshes within five seconds of a write
+two-factor authentication codes are now valid for ninety seconds, up from thirty
