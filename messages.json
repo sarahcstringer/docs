@@ -1,0 +1,12 @@
+[
+  {"user": "U01ALEX", "ts": "1714060800.000100", "text": "GOOD MORNING TEAM!!! WHO IS READY TO SHIP?!?!"},
+  {"user": "U02JANE", "ts": "1714060860.000200", "text": "morning! coffee first, ship second"},
+  {"user": "U01ALEX", "ts": "1714060920.000300", "text": "I AM ALREADY ON MY THIRD CUP LET'S GOOOOO"},
+  {"user": "U03SAM",  "ts": "1714061040.000400", "text": "the staging deploy is green, fyi"},
+  {"user": "U04PAT",  "ts": "1714061160.000500", "text": "ok"},
+  {"user": "U01ALEX", "ts": "1714061280.000600", "text": "WHY ARE WE STILL ON THE OLD VERSION OF THE GATEWAY???"},
+  {"user": "U03SAM",  "ts": "1714061400.000700", "text": "alex it shipped twenty minutes ago, refresh"},
+  {"user": "U05JO",   "ts": "1714061520.000800", "text": "lgtm"},
+  {"user": "U01ALEX", "ts": "1714061640.000900", "text": "AMAZING!!!! GREAT WORK EVERYONE!!!"},
+  {"user": "U02JANE", "ts": "1714061760.001000", "text": "thanks all, heading to lunch"}
+]
