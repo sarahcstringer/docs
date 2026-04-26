@@ -54,6 +54,19 @@
             "pages": ["index"]
           }
         ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Capitalize",
+            "pages": [
+              "api-reference/shout",
+              "api-reference/scream",
+              "api-reference/whisper"
+            ]
+          }
+        ]
       }
     ]
   },
