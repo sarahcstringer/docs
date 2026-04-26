@@ -36,8 +36,17 @@
       {
         "label": "Support",
         "href": "mailto:shout@acaas.example.com"
+      },
+      {
+        "label": "Status",
+        "href": "https://status.acaas.example.com"
       }
-    ]
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get started",
+      "href": "#quickstart"
+    }
   },
   "footer": {
     "socials": {
