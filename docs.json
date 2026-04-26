@@ -55,7 +55,7 @@
           },
           {
             "group": "Reference",
-            "pages": ["experimental-emphasis"]
+            "pages": ["experimental-emphasis", "errors", "rate-limiting"]
           }
         ]
       },
