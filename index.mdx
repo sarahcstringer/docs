@@ -1,97 +1,140 @@
 ---
 title: "Introduction"
-description: "Welcome to the new home for your documentation"
+sidebarTitle: "Introduction"
+description: "ALL CAPS AS A SERVICE — the premier API for making text LOUDER."
+mode: "wide"
 ---
 
-## Setting up
+<div className="acaas-hero">
+  <div className="acaas-hero-badge">v0.1 · now in beta</div>
+  <h1 className="acaas-hero-title">
+    send <em>whisper</em>.<br/>
+    <span className="acaas-hero-accent">RECEIVE THUNDER.</span>
+  </h1>
+  <p className="acaas-hero-lede">
+    A REST API for making text LOUDER. Send meek, lowercase strings and
+    receive them back with full volume. Six endpoints. One mission. Zero chill.
+  </p>
+</div>
 
-Get your documentation site up and running in minutes.
+## Try it
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+<CodeGroup>
 
-## Make it yours
+```bash cURL
+curl https://api.acaas.example.com/v1/shout \
+  -H "X-API-Key: demo" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "hello world"}'
+```
 
-Design a docs site that looks great and empowers your users.
+```python Python
+import requests
 
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+resp = requests.post(
+    "https://api.acaas.example.com/v1/shout",
+    headers={"X-API-Key": "demo"},
+    json={"text": "hello world"},
+)
+print(resp.json()["result"])  # HELLO WORLD
+```
+
+```javascript Node
+const resp = await fetch("https://api.acaas.example.com/v1/shout", {
+  method: "POST",
+  headers: {
+    "X-API-Key": "demo",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ text: "hello world" }),
+});
+const { result } = await resp.json(); // "HELLO WORLD"
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "original": "hello world",
+  "result": "HELLO WORLD",
+  "characters_amplified": 11
+}
+```
+
+## Endpoints at a glance
+
+<CardGroup cols={2}>
+  <Card title="Shout" icon="megaphone" href="/api-reference/shout">
+    `POST /v1/shout` — uppercase a string. The essential endpoint.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Scream" icon="volume-high" href="/api-reference/scream">
+    `POST /v1/scream` — uppercase with configurable exclamation intensity (1–10).
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Whisper" icon="volume-low" href="/api-reference/whisper">
+    `POST /v1/whisper` — the quiet cousin. Returns lowercase.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Emphasize" icon="wand-magic-sparkles" href="/api-reference/emphasize">
+    `POST /v1/emphasize` — experimental. A model picks which words to bold.
   </Card>
+  <Card title="Health" icon="heart-pulse" href="/api-reference/health">
+    `GET /v1/health` — service health. No auth required.
+  </Card>
+  <Card title="Rate limits" icon="gauge-high" href="/api-reference/rate-limits">
+    `GET /v1/rate-limits` — check your quota without spending a request.
+  </Card>
+</CardGroup>
+
+## Why ACAAS
+
+<Columns cols={3}>
+  <div>
+    **Fast.** P99 latency under 12ms, because capital letters are cheap.
+  </div>
+  <div>
+    **Loud.** Configurable intensity — from polite emphasis to sustained yelling.
+  </div>
+  <div>
+    **Secure.** Your lowercase text never leaves our servers. We promise.
+  </div>
 </Columns>
 
-## Create beautiful pages
+## Quickstart
 
-Everything you need to create world-class documentation.
+<Steps>
+  <Step title="Get an API key">
+    For the demo, any non-empty string works. In production, generate one from the dashboard.
+  </Step>
+  <Step title="Make your first request">
+    `POST` to `/v1/shout` with your lowercase text in the body.
+  </Step>
+  <Step title="Handle the response">
+    You get back `original`, `result`, and `characters_amplified`.
+  </Step>
+</Steps>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Authentication
 
-## Need inspiration?
+Every request requires an `X-API-Key` header. For the demo, any non-empty key
+works — except `acaas_banned_demo_key`, whose bullhorn has been revoked.
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  Request size is capped at 10,000 characters. Larger payloads will be rejected
+  with a polite, lowercase error.
+</Note>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why not just use .toUpperCase()?">
+    You could. But does `.toUpperCase()` come with a dashboard, rate limits,
+    and a 99.99% uptime SLA? Didn't think so.
+  </Accordion>
+  <Accordion title="Is this a joke?">
+    The product is a joke. The docs are not.
+  </Accordion>
+  <Accordion title="What's the experimental emphasis model?">
+    A model trained to identify which words in a sentence most deserve
+    emphasis. Non-deterministic and may change between versions.
+    See [/v1/emphasize](/api-reference/emphasize).
+  </Accordion>
+</AccordionGroup>
