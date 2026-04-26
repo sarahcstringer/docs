@@ -1,80 +1,170 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+sidebarTitle: "Quickstart"
+description: "From whisper to thunder in under a minute. Make your first ACAAS request, then explore the louder parts of the API."
 ---
 
-## Get started in three steps
+This guide walks you through your first ACAAS request, then introduces the
+endpoints you are most likely to reach for next. Total time: about sixty
+seconds, plus however long it takes to find your terminal.
 
-Get your documentation site running locally and make your first customization.
+## Before you begin
 
-### Step 1: Set up your local environment
+You need:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+- An API key. For the demo, any non-empty string works — except
+  `acaas_banned_demo_key`, whose bullhorn has been revoked. In production,
+  generate a key from the dashboard.
+- A terminal with `curl`, or a Python or Node environment.
+- Lowercase text that deserves to be louder.
 
-### Step 2: Deploy your changes
+The base URL is `https://api.acaas.example.com`. Every authenticated request
+sends your key in the `X-API-Key` header.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+## Step 1: Confirm the service is up
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+The `/v1/health` endpoint requires no authentication. Use it to verify
+connectivity before you spend a request.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+```bash
+curl https://api.acaas.example.com/v1/health
+```
 
-### Step 3: Go live
+A healthy response returns `status` and `version`:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+```json
+{
+  "status": "ok",
+  "version": "0.1.0"
+}
+```
+
+## Step 2: Make your first shout
+
+Send `POST /v1/shout` with the text you want amplified. The body is a single
+JSON object with a `text` field.
+
+<CodeGroup>
+
+```bash cURL
+curl https://api.acaas.example.com/v1/shout \
+  -H "X-API-Key: demo" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "hello world"}'
+```
+
+```python Python
+import requests
+
+resp = requests.post(
+    "https://api.acaas.example.com/v1/shout",
+    headers={"X-API-Key": "demo"},
+    json={"text": "hello world"},
+)
+resp.raise_for_status()
+print(resp.json()["result"])  # HELLO WORLD
+```
+
+```javascript Node
+const resp = await fetch("https://api.acaas.example.com/v1/shout", {
+  method: "POST",
+  headers: {
+    "X-API-Key": "demo",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ text: "hello world" }),
+});
+
+if (!resp.ok) {
+  throw new Error(`ACAAS request failed: ${resp.status}`);
+}
+
+const { result } = await resp.json();
+console.log(result); // "HELLO WORLD"
+```
+
+</CodeGroup>
+
+## Step 3: Inspect the response
+
+Every capitalization endpoint returns the same envelope:
+
+```json
+{
+  "original": "hello world",
+  "result": "HELLO WORLD",
+  "characters_amplified": 11
+}
+```
+
+- `original` — the text you sent in, returned verbatim.
+- `result` — the text, but louder.
+- `characters_amplified` — the count of characters that changed case.
+
+## Add intensity with scream
+
+When `/v1/shout` is not loud enough, reach for `/v1/scream`. It uppercases the
+text and appends exclamation marks. Set `intensity` between `1` and `10` to
+control how many.
+
+```bash
+curl https://api.acaas.example.com/v1/scream \
+  -H "X-API-Key: demo" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "hello world", "intensity": 5}'
+```
+
+```json Response
+{
+  "original": "hello world",
+  "result": "HELLO WORLD!!!!!",
+  "characters_amplified": 11
+}
+```
+
+## Try the experimental emphasis model
+
+`/v1/emphasize` lets a model pick which words to bold instead of uppercasing
+everything. Behavior is non-deterministic and tunable.
+
+For request shape, the `emphasis_ratio` parameter, response fields, and
+guidance on when to use it, see
+[Experimental emphasis](/experimental-emphasis).
+
+## Handle errors
+
+Validation errors return HTTP `422` with a `detail` array. Other common
+statuses are `401` (bad key), `413` (text too long), and `429` (rate limit).
+
+For full status code coverage and copy-paste retry patterns, see
+[Errors](/errors).
+
+## Check your rate limits
+
+`/v1/rate-limits` reports your remaining quota without consuming a request.
+
+```bash
+curl https://api.acaas.example.com/v1/rate-limits \
+  -H "X-API-Key: demo"
+```
+
+The response includes `requests_remaining`, `resets_in_seconds`, and a
+categorical `status` (`ok`, `approaching_limit`, `at_limit`). For proactive
+pacing and the full `status` ladder, see [Rate limiting](/rate-limiting).
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Cookbook" icon="utensils" href="/cookbook/release-notes">
+    Build a complete Python release-notes amplifier end-to-end.
+  </Card>
+  <Card title="Experimental emphasis" icon="wand-magic-sparkles" href="/experimental-emphasis">
+    Tune the model that picks which words to bold.
+  </Card>
+  <Card title="Errors" icon="circle-exclamation" href="/errors">
+    Every status code and recommended recovery pattern.
+  </Card>
+  <Card title="Rate limiting" icon="gauge-high" href="/rate-limiting">
+    Quota mechanics, the `status` ladder, and graceful backoff.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
