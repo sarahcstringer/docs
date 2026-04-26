@@ -1,13 +1,49 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "ACAAS",
+  "description": "ALL CAPS AS A SERVICE — the premier API for making text LOUDER.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#F59E0B",
+    "light": "#FFB800",
+    "dark": "#B45309"
+  },
+  "background": {
+    "colors": {
+      "light": "#FAFAF7",
+      "dark": "#0B0B0D"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Inter Tight",
+      "weight": 700
+    },
+    "body": {
+      "family": "Inter Tight",
+      "weight": 400
+    }
+  },
+  "appearance": {
+    "default": "light"
   },
   "favicon": "/favicon.svg",
+  "styling": {
+    "codeblocks": "dark"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "mailto:shout@acaas.example.com"
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/acaas"
+    }
+  },
   "navigation": {
     "tabs": [
       {
@@ -24,37 +60,5 @@
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
   }
 }
