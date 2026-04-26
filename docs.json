@@ -51,7 +51,7 @@
         "groups": [
           {
             "group": "Introduction",
-            "pages": ["index"]
+            "pages": ["index", "quickstart"]
           },
           {
             "group": "Reference",
