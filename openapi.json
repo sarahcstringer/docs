@@ -35,6 +35,10 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthResponse"
+                },
+                "example": {
+                  "status": "ok",
+                  "version": "0.1.0"
                 }
               }
             }
@@ -57,6 +61,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RateLimitStatus"
+                },
+                "example": {
+                  "requests_remaining": 42,
+                  "limit": 60,
+                  "resets_in_seconds": 37,
+                  "status": "ok"
                 }
               }
             }
@@ -82,6 +92,9 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ShoutRequest"
+              },
+              "example": {
+                "text": "hello world"
               }
             }
           },
@@ -94,6 +107,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ShoutResponse"
+                },
+                "example": {
+                  "original": "hello world",
+                  "result": "HELLO WORLD",
+                  "characters_amplified": 10
                 }
               }
             }
@@ -129,6 +147,10 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ScreamRequest"
+              },
+              "example": {
+                "text": "hello world",
+                "intensity": 5
               }
             }
           },
@@ -141,6 +163,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ShoutResponse"
+                },
+                "example": {
+                  "original": "hello world",
+                  "result": "HELLO WORLD!!!!!",
+                  "characters_amplified": 10
                 }
               }
             }
@@ -176,6 +203,9 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ShoutRequest"
+              },
+              "example": {
+                "text": "HELLO WORLD"
               }
             }
           },
@@ -188,6 +218,11 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ShoutResponse"
+                },
+                "example": {
+                  "original": "HELLO WORLD",
+                  "result": "hello world",
+                  "characters_amplified": 10
                 }
               }
             }
@@ -223,6 +258,10 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/EmphasizeRequest"
+              },
+              "example": {
+                "text": "the quick brown fox jumps over the lazy dog",
+                "emphasis_ratio": 0.25
               }
             }
           },
@@ -235,6 +274,13 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EmphasizeResponse"
+                },
+                "example": {
+                  "original": "the quick brown fox jumps over the lazy dog",
+                  "result": "the **quick** brown fox **jumps** over the lazy dog",
+                  "emphasized_words": ["quick", "jumps"],
+                  "model": "emphasis-v0.3",
+                  "experimental": true
                 }
               }
             }
@@ -277,7 +323,10 @@
             "exclusiveMinimum": 0.0,
             "title": "Emphasis Ratio",
             "description": "Fraction of words to emphasize, from just above 0 up to 1.0.",
-            "default": 0.3
+            "default": 0.3,
+            "examples": [
+              0.25
+            ]
           }
         },
         "type": "object",
@@ -292,12 +341,18 @@
           "original": {
             "type": "string",
             "title": "Original",
-            "description": "The text you sent in."
+            "description": "The text you sent in.",
+            "examples": [
+              "the quick brown fox jumps over the lazy dog"
+            ]
           },
           "result": {
             "type": "string",
             "title": "Result",
-            "description": "Text with emphasized words wrapped in markdown bold."
+            "description": "Text with emphasized words wrapped in markdown bold.",
+            "examples": [
+              "the **quick** brown fox **jumps** over the lazy dog"
+            ]
           },
           "emphasized_words": {
             "items": {
@@ -305,18 +360,27 @@
             },
             "type": "array",
             "title": "Emphasized Words",
-            "description": "The words the model chose to emphasize."
+            "description": "The words the model chose to emphasize.",
+            "examples": [
+              ["quick", "jumps"]
+            ]
           },
           "model": {
             "type": "string",
             "title": "Model",
-            "description": "Name and version of the emphasis model."
+            "description": "Name and version of the emphasis model.",
+            "examples": [
+              "emphasis-v0.3"
+            ]
           },
           "experimental": {
             "type": "boolean",
             "title": "Experimental",
             "description": "Always true - this endpoint's behavior may change.",
-            "default": true
+            "default": true,
+            "examples": [
+              true
+            ]
           }
         },
         "type": "object",
@@ -346,11 +410,17 @@
         "properties": {
           "status": {
             "type": "string",
-            "title": "Status"
+            "title": "Status",
+            "examples": [
+              "ok"
+            ]
           },
           "version": {
             "type": "string",
-            "title": "Version"
+            "title": "Version",
+            "examples": [
+              "0.1.0"
+            ]
           }
         },
         "type": "object",
@@ -366,22 +436,34 @@
           "requests_remaining": {
             "type": "integer",
             "title": "Requests Remaining",
-            "description": "Requests left in the current window."
+            "description": "Requests left in the current window.",
+            "examples": [
+              42
+            ]
           },
           "limit": {
             "type": "integer",
             "title": "Limit",
-            "description": "Total requests allowed per window."
+            "description": "Total requests allowed per window.",
+            "examples": [
+              60
+            ]
           },
           "resets_in_seconds": {
             "type": "integer",
             "title": "Resets In Seconds",
-            "description": "Seconds until the window resets."
+            "description": "Seconds until the window resets.",
+            "examples": [
+              37
+            ]
           },
           "status": {
             "type": "string",
             "title": "Status",
-            "description": "One of: ok, approaching_limit, at_limit."
+            "description": "One of: ok, approaching_limit, at_limit.",
+            "examples": [
+              "ok"
+            ]
           }
         },
         "type": "object",
@@ -411,7 +493,10 @@
             "minimum": 1.0,
             "title": "Intensity",
             "description": "Number of trailing exclamation marks (1-10).",
-            "default": 3
+            "default": 3,
+            "examples": [
+              5
+            ]
           }
         },
         "type": "object",
@@ -445,17 +530,26 @@
           "original": {
             "type": "string",
             "title": "Original",
-            "description": "The text you sent in."
+            "description": "The text you sent in.",
+            "examples": [
+              "hello world"
+            ]
           },
           "result": {
             "type": "string",
             "title": "Result",
-            "description": "The text, but LOUDER."
+            "description": "The text, but LOUDER.",
+            "examples": [
+              "HELLO WORLD"
+            ]
           },
           "characters_amplified": {
             "type": "integer",
             "title": "Characters Amplified",
-            "description": "Number of characters that were made louder."
+            "description": "Number of characters that were made louder.",
+            "examples": [
+              10
+            ]
           }
         },
         "type": "object",
