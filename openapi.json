@@ -216,7 +216,7 @@
           "experimental"
         ],
         "summary": "Emphasize - let the model pick which words to bold (experimental)",
-        "description": "Have an experimental emphasis model select words to emphasis in your text.\n\nChosen words are wrapped in markdown bold (`**word**`). Behavior is non-deterministic and may change between versions.",
+        "description": "Ask the experimental emphasis model.\n\nChosen words are wrapped in markdown bold (`**word**`). Behavior is non-deterministic and may change between versions.",
         "operationId": "emphasize",
         "requestBody": {
           "content": {
