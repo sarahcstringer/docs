@@ -64,23 +64,23 @@ const { result } = await resp.json(); // "HELLO WORLD"
 ## Endpoints at a glance
 
 <CardGroup cols={2}>
-  <Card title="Shout" icon="megaphone" href="/api-reference/shout">
-    `POST /v1/shout` — uppercase a string. The essential endpoint.
+  <Card title="POST /v1/shout" icon="megaphone" href="/api-reference/shout">
+    Uppercase a string. The essential endpoint.
   </Card>
-  <Card title="Scream" icon="volume-high" href="/api-reference/scream">
-    `POST /v1/scream` — uppercase with configurable exclamation intensity (1–10).
+  <Card title="POST /v1/scream" icon="volume-high" href="/api-reference/scream">
+    Uppercase with configurable exclamation intensity (1 to 10).
   </Card>
-  <Card title="Whisper" icon="volume-low" href="/api-reference/whisper">
-    `POST /v1/whisper` — the quiet cousin. Returns lowercase.
+  <Card title="POST /v1/whisper" icon="volume-low" href="/api-reference/whisper">
+    The quiet cousin. Returns lowercase.
   </Card>
-  <Card title="Emphasize" icon="wand-magic-sparkles" href="/api-reference/emphasize">
-    `POST /v1/emphasize` — experimental. A model picks which words to bold.
+  <Card title="POST /v1/emphasize" icon="wand-magic-sparkles" href="/api-reference/emphasize">
+    Experimental. A model picks which words to bold.
   </Card>
-  <Card title="Health" icon="heart-pulse" href="/api-reference/health">
-    `GET /v1/health` — service health. No auth required.
+  <Card title="GET /v1/health" icon="heart-pulse" href="/api-reference/health">
+    Service health. No auth required.
   </Card>
-  <Card title="Rate limits" icon="gauge-high" href="/api-reference/rate-limits">
-    `GET /v1/rate-limits` — check your quota without spending a request.
+  <Card title="GET /v1/rate-limits" icon="gauge-high" href="/api-reference/rate-limits">
+    Check your quota without spending a request.
   </Card>
 </CardGroup>
 
@@ -91,7 +91,7 @@ const { result } = await resp.json(); // "HELLO WORLD"
     **Fast.** P99 latency under 12ms, because capital letters are cheap.
   </div>
   <div>
-    **Loud.** Configurable intensity — from polite emphasis to sustained yelling.
+    **Loud.** Configurable intensity, from polite emphasis to sustained yelling.
   </div>
   <div>
     **Secure.** Your lowercase text never leaves our servers. We promise.
