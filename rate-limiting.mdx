@@ -59,7 +59,7 @@ when you do not want to make a numeric decision in the client.
 | ------------------- | -------------------------------------------------------- | ----------------------------------------------- |
 | `ok`                | Plenty of headroom (typically `> 25%` remaining).        | Carry on as normal.                             |
 | `approaching_limit` | Below ~25% remaining. The next burst may exhaust quota.  | Slow request rate; defer non-urgent calls.      |
-| `at_limit`          | Quota exhausted. Further requests will return `429`.     | Stop sending; wait `resets_in_seconds`.         |
+| `at_limit`          | Quota exhausted. Further requests return `429`.          | Stop sending; wait `resets_in_seconds`.         |
 
 Treat `approaching_limit` as the moment to apply backpressure — not after
 you have already received a `429`.
