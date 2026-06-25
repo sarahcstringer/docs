@@ -10,8 +10,23 @@ JSON.
 
 ## Error response shape
 
-Validation errors follow FastAPI's standard envelope: a top-level `detail`
-array describing each problem.
+Most ACAAS errors (`401`, `403`, `413`, `429`, `5xx`) return a stable envelope
+with a machine-readable `code` and a human-readable `message`.
+
+```json
+{
+  "error": {
+    "code": "NO_BULLHORN_ISSUED",
+    "message": "No bullhorn has been issued to you. Provide a valid API key via the 'X-API-Key' header."
+  }
+}
+```
+
+- `code` — stable, machine-readable error code, suitable for branching logic.
+- `message` — human-readable explanation.
+
+Validation errors (`422`) are the exception. They follow FastAPI's standard
+envelope: a top-level `detail` array describing each problem.
 
 ```json
 {
@@ -28,17 +43,8 @@ array describing each problem.
 - `loc` — path to the offending field, from the request root.
 - `msg` — human-readable message.
 - `type` — machine-readable error type, suitable for branching logic.
-- `input` *(optional)* — the rejected value, when the server can echo it back.
-- `ctx` *(optional)* — extra context, such as the boundary that was violated.
-
-Non-validation errors (`401`, `413`, `429`, `5xx`) return a simpler shape with
-a single `detail` string.
-
-```json
-{
-  "detail": "Invalid API key"
-}
-```
+- `input` _(optional)_ — the rejected value, when the server can echo it back.
+- `ctx` _(optional)_ — extra context, such as the boundary that was violated.
 
 ## Status codes
 
@@ -50,16 +56,37 @@ The request succeeded. Every capitalization endpoint returns the
 
 ### 401 Unauthorized
 
-The `X-API-Key` header is missing, malformed, or revoked. The demo key
-`acaas_banned_demo_key` always returns `401` — it had its bullhorn revoked.
+The `X-API-Key` header is missing or empty. ACAAS has no bullhorn to issue you.
 
 ```json
-{ "detail": "Invalid API key" }
+{
+  "error": {
+    "code": "NO_BULLHORN_ISSUED",
+    "message": "No bullhorn has been issued to you. Provide a valid API key via the 'X-API-Key' header."
+  }
+}
 ```
 
 **How to recover.** Confirm the header is present and spelled exactly
-`X-API-Key`. Confirm the value is non-empty. In production, rotate the key
-from the dashboard.
+`X-API-Key`. Confirm the value is non-empty. For the demo, any non-empty key
+is accepted.
+
+### 403 Forbidden
+
+The `X-API-Key` header is present but the key has been revoked. The demo key
+`acaas_banned_demo_key` always returns `403` — its bullhorn was confiscated.
+
+```json
+{
+  "error": {
+    "code": "BULLHORN_REVOKED",
+    "message": "Your bullhorn has been revoked. Contact support for a replacement."
+  }
+}
+```
+
+**How to recover.** A revoked key cannot be reinstated by retrying. Switch to a
+valid key; in production, request a replacement from support.
 
 ### 413 Payload Too Large
 
@@ -67,7 +94,12 @@ The `text` field exceeds 10,000 characters. ACAAS will not amplify what it
 cannot lift.
 
 ```json
-{ "detail": "Text exceeds 10000 character limit" }
+{
+  "error": {
+    "code": "AMPLIFIER_OVERLOADED",
+    "message": "Input exceeds amplifier capacity (max 10,000 characters)."
+  }
+}
 ```
 
 **How to recover.** Chunk the input client-side, call `/v1/shout` (or any
@@ -104,7 +136,12 @@ You have exhausted your quota for the current rate limit window. ACAAS does
 not serve another request until the window resets.
 
 ```json
-{ "detail": "Rate limit exceeded" }
+{
+  "error": {
+    "code": "BATTERIES_DEPLETED",
+    "message": "Your bullhorn's batteries are depleted. Wait for them to recharge."
+  }
+}
 ```
 
 **How to recover.** Call [`/v1/rate-limits`](/api-reference/rate-limits) to
@@ -144,9 +181,11 @@ def shout(text: str, *, api_key: str, max_attempts: int = 5) -> str:
         if resp.status_code == 200:
             return resp.json()["result"]
 
-        if resp.status_code in (401, 413, 422):
+        if resp.status_code in (401, 403, 413, 422):
             # Client errors are not retryable.
-            raise ValueError(resp.json().get("detail"))
+            body = resp.json()
+            detail = body.get("error", {}).get("message") or body.get("detail")
+            raise ValueError(detail)
 
         if resp.status_code == 429:
             # Honor the rate limit window.
@@ -183,15 +222,21 @@ async function shout(text, { apiKey, maxAttempts = 5 } = {}) {
       return result;
     }
 
-    if ([401, 413, 422].includes(resp.status)) {
-      const { detail } = await resp.json();
-      throw new Error(typeof detail === "string" ? detail : JSON.stringify(detail));
+    if ([401, 403, 413, 422].includes(resp.status)) {
+      const body = await resp.json();
+      const detail = body.error?.message ?? body.detail;
+      throw new Error(
+        typeof detail === "string" ? detail : JSON.stringify(detail),
+      );
     }
 
     if (resp.status === 429) {
-      const limits = await fetch("https://api.acaas.example.com/v1/rate-limits", {
-        headers: { "X-API-Key": apiKey },
-      }).then((r) => r.json());
+      const limits = await fetch(
+        "https://api.acaas.example.com/v1/rate-limits",
+        {
+          headers: { "X-API-Key": apiKey },
+        },
+      ).then((r) => r.json());
       await new Promise((r) => setTimeout(r, limits.resets_in_seconds * 1000));
       continue;
     }
