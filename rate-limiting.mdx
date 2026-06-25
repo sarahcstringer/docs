@@ -16,7 +16,7 @@ means, and how to back off gracefully.
 - **Per key.** Each API key has its own quota. Sharing a key between processes
   shares its quota.
 - **Per window.** The window is a rolling fixed interval. The exact size
-  depends on your plan; the demo key uses a one-minute window with 100
+  depends on your plan; the demo key uses a one-minute window with 30
   requests.
 - **Per request, not per character.** A 1-character request and a 10,000-
   character request both consume one slot.
@@ -37,8 +37,8 @@ curl https://api.acaas.example.com/v1/rate-limits \
 
 ```json Response
 {
-  "requests_remaining": 73,
-  "limit": 100,
+  "requests_remaining": 22,
+  "limit": 30,
   "resets_in_seconds": 28,
   "status": "ok"
 }
@@ -55,11 +55,11 @@ curl https://api.acaas.example.com/v1/rate-limits \
 The `status` field is a coarse signal designed for quick branching. Use it
 when you do not want to make a numeric decision in the client.
 
-| Status              | Meaning                                                  | Suggested action                                |
-| ------------------- | -------------------------------------------------------- | ----------------------------------------------- |
-| `ok`                | Plenty of headroom (typically `> 25%` remaining).        | Carry on as normal.                             |
-| `approaching_limit` | Below ~25% remaining. The next burst may exhaust quota.  | Slow request rate; defer non-urgent calls.      |
-| `at_limit`          | Quota exhausted. Further requests return `429`.          | Stop sending; wait `resets_in_seconds`.         |
+| Status              | Meaning                                                 | Suggested action                           |
+| ------------------- | ------------------------------------------------------- | ------------------------------------------ |
+| `ok`                | Plenty of headroom (typically `> 25%` remaining).       | Carry on as normal.                        |
+| `approaching_limit` | Below ~25% remaining. The next burst may exhaust quota. | Slow request rate; defer non-urgent calls. |
+| `at_limit`          | Quota exhausted. Further requests return `429`.         | Stop sending; wait `resets_in_seconds`.    |
 
 Treat `approaching_limit` as the moment to apply backpressure — not after
 you have already received a `429`.
@@ -107,7 +107,9 @@ async function shout(text, { apiKey }) {
   let resp = await fetch(`${BASE}/v1/shout`, { method: "POST", headers, body });
 
   if (resp.status === 429) {
-    const status = await fetch(`${BASE}/v1/rate-limits`, { headers }).then((r) => r.json());
+    const status = await fetch(`${BASE}/v1/rate-limits`, { headers }).then(
+      (r) => r.json(),
+    );
     await new Promise((r) => setTimeout(r, status.resets_in_seconds * 1000));
     resp = await fetch(`${BASE}/v1/shout`, { method: "POST", headers, body });
   }
